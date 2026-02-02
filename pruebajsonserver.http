@@ -1,0 +1,78 @@
+# Peticiones para json-server (REST Client)
+# Variables de entorno para REST Client
+@baseUrl = http://localhost:3000
+
+# Asegúrate de que `json-server` esté corriendo en `{{baseUrl}}`.
+
+### Obtener todos los posts
+GET {{baseUrl}}/posts
+Accept: application/json
+
+### Obtener post por id
+GET {{baseUrl}}/posts/1
+Accept: application/json
+
+### Filtrar posts por userId
+GET {{baseUrl}}/posts?userId=1
+Accept: application/json
+
+### Crear un post
+POST {{baseUrl}}/posts
+Content-Type: application/json
+
+{
+  "title": "Nuevo post desde REST Client",
+  "author": "Carlos",
+  "body": "Contenido de ejemplo",
+  "userId": 1
+}
+
+### Reemplazar (PUT) un post existente (id = 1)
+PUT {{baseUrl}}/posts/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "Post actualizado (PUT)",
+  "author": "Carlos",
+  "body": "Contenido reemplazado por completo",
+  "userId": 1
+}
+
+### Actualizar parcialmente (PATCH) un post (id = 1)
+PATCH {{baseUrl}}/posts/1
+Content-Type: application/json
+
+{
+  "title": "Título actualizado (PATCH)"
+}
+
+### Eliminar un post (id = 1)
+DELETE {{baseUrl}}/posts/1
+
+### Crear un recurso relacionado: comentario en post 1
+POST {{baseUrl}}/comments
+Content-Type: application/json
+
+{
+  "postId": 1,
+  "body": "Comentario de ejemplo",
+  "author": "Visitante"
+}
+
+### Consultas útiles: ordenar y paginar
+GET {{baseUrl}}/posts?_sort=id&_order=desc&_limit=5
+Accept: application/json
+
+# Nota:
+# - Abre `requests.http` en VS Code y usa la extensión "REST Client" para ejecutar cada petición.
+# - Inicia `json-server` en un terminal separado para que siga escuchando. Ejemplos (PowerShell):
+# ```powershell
+# npx json-server --watch db.json --port 3000
+# ```
+# Si prefieres lanzar en una nueva ventana de PowerShell y mantenerla abierta:
+# ```powershell
+# Start-Process powershell -ArgumentList '-NoExit','-Command','npx json-server --watch db.json --port 3000'
+# ```
+# - Si obtienes "connection refused": verifica `http.proxy` en la configuración de VS Code, las variables
+#   de entorno `HTTP_PROXY`/`HTTPS_PROXY`, y las reglas del firewall de Windows para permitir el puerto 3000.

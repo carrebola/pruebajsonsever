@@ -1,0 +1,33 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Anna",
+      "email": "anna@exemple.cat"
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "title": "Primer post de ejemplo",
+      "author": "Carlos",
+      "body": "Contenido de ejemplo",
+      "userId": 1
+    },
+    {
+      "id": 2,
+      "title": "Segundo post",
+      "author": "Anna",
+      "body": "Otro contenido",
+      "userId": 1
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "postId": 1,
+      "body": "Comentario de ejemplo",
+      "author": "Visitante"
+    }
+  ]
+}
